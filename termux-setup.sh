@@ -1,5 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
-pkg update -y && pkg install -y python
+pkg update -y && pkg install -y python nodejs
+mkdir -p $HOME/.config/yt-dlp && echo "--js-runtimes node:$PREFIX/bin/node" > $HOME/.config/yt-dlp/config
 pip install -U yt-dlp
 cat > ~/yt_server.py <<'PY'
 from http.server import BaseHTTPRequestHandler,HTTPServer
@@ -12,7 +13,7 @@ class H(BaseHTTPRequestHandler):
         out={'url':None}
         if vid:
             try:
-                r=subprocess.run(['yt-dlp','-f','best[protocol^=m3u8]/best','-g','https://www.youtube.com/watch?v='+vid],capture_output=True,text=True,timeout=60)
+                r=subprocess.run(['yt-dlp','-f','95/94/93/18/best','-g','https://www.youtube.com/watch?v='+vid],capture_output=True,text=True,timeout=60)
                 lines=r.stdout.strip().splitlines()
                 if lines: out['url']=lines[0]
             except Exception as e: out['error']=str(e)
