@@ -95,6 +95,7 @@
         }, function () { youtubeSearch(movie, isTv, done); });
     }
 
+    window.ru_trailers_open=function(movie,isTv){Lampa.Noty.show('Ищу русский трейлер...');load(movie,isTv,function(items){if(items.length)show(items);else Lampa.Noty.show('Русский трейлер не найден');});};
     function start() {
         Lampa.Listener.follow('full', function (event) {
             if (event.type !== 'complite' || !event.data || !event.data.movie) return;
