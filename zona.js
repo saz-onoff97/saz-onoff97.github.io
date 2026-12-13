@@ -8,6 +8,26 @@ function comp(object){var c=new Lampa.InteractionCategory(object);
 c.create=function(){var _t=this;this.activity.loader(true);load(object.page||1,function(items){_t.build({results:items,total_pages:PAGES.length,total_results:1000});});};
 c.nextPageReuest=function(object,resolve,reject){load(object.page,function(items){resolve({results:items,total_pages:PAGES.length,total_results:1000});});};
 return c;}
+
+function quality(card){var item=card.card_data;if(!item||card.dataset.q)return;card.dataset.q='1';
+var ck='zona_q_'+item.id,cached=null;try{cached=localStorage.getItem(ck);}catch(e){}
+function show(q){if(!q)return;var v=card.querySelector('.card__view')||card;if(v.querySelector('.zona-q'))return;
+var el=document.createElement('div');el.className='zona-q';el.textContent=q;
+el.style.cssText='position:absolute;left:.4em;bottom:.4em;z-index:6;background:#ffd400;color:#000;border-radius:.25em;padding:.15em .45em;font-size:.95em;font-weight:800';
+if(getComputedStyle(v).position==='static')v.style.position='relative';v.appendChild(el);}
+if(cached!==null)return show(cached);
+var r=new Lampa.Reguest();r.timeout(10000);
+r.silent('https://jacred.su/api/v1.0/torrents?search='+encodeURIComponent(item.title||item.name||''),function(d){
+var best='',rank=0;var list=Array.isArray(d)?d:(d.results||[]);
+list.forEach(function(t){var str=JSON.stringify(t).toLowerCase();var q='',rk=0;
+if(str.indexOf('2160')>-1||str.indexOf('4k')>-1){q='4K';rk=5;}
+else if(str.indexOf('1080')>-1){q='1080p';rk=4;}
+else if(str.indexOf('720')>-1){q='720p';rk=3;}
+else if(str.indexOf('webdl')>-1||str.indexOf('web-dl')>-1){q='WEBDL';rk=2;}
+else if(str.indexOf(' ts')>-1||str.indexOf('telesync')>-1){q='TS';rk=1;}
+if(rk>rank){rank=rk;best=q;}});
+try{localStorage.setItem(ck,best);}catch(e){}show(best);},function(){});}
+setInterval(function(){document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom>-200&&r.top<window.innerHeight+200)quality(c);});},1500);
 function start(){Lampa.Component.add('zona2026',comp);
 var li=$('<li class="menu__item selector"><div class="menu__ico">Z</div><div class="menu__text">Зона</div></li>');
 li.on('hover:enter',function(){Lampa.Activity.push({title:'Популярные фильмы 2026',component:'zona2026',page:1});});
