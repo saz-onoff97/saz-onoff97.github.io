@@ -10,7 +10,7 @@ c.nextPageReuest=function(object,resolve,reject){load(object.page,function(items
 return c;}
 
 function quality(card){var item=card.card_data;if(!item||card.dataset.q)return;card.dataset.q='1';
-var ck='zona_q_'+item.id,cached=null;try{cached=localStorage.getItem(ck);}catch(e){}
+var ck='zona_q2_'+item.id,cached=null;try{cached=localStorage.getItem(ck);}catch(e){}
 function show(q){if(!q)return;var v=card.querySelector('.card__view')||card;if(v.querySelector('.zona-q'))return;
 var el=document.createElement('div');el.className='zona-q';el.textContent=q;
 el.style.cssText='position:absolute;left:.4em;bottom:.4em;z-index:6;background:#ffd400;color:#000;border-radius:.25em;padding:.15em .45em;font-size:.95em;font-weight:800';
@@ -19,12 +19,8 @@ if(cached!==null)return show(cached);
 var r=new Lampa.Reguest();r.timeout(10000);
 r.silent('https://jacred.su/api/v1.0/torrents?search='+encodeURIComponent(item.title||item.name||''),function(d){
 var best='',rank=0;var list=Array.isArray(d)?d:(d.results||[]);
-list.forEach(function(t){var str=JSON.stringify(t).toLowerCase();var q='',rk=0;
-if(str.indexOf('2160')>-1||str.indexOf('4k')>-1){q='4K';rk=5;}
-else if(str.indexOf('1080')>-1){q='1080p';rk=4;}
-else if(str.indexOf('720')>-1){q='720p';rk=3;}
-else if(str.indexOf('webdl')>-1||str.indexOf('web-dl')>-1){q='WEBDL';rk=2;}
-else if(str.indexOf(' ts')>-1||str.indexOf('telesync')>-1){q='TS';rk=1;}
+list.forEach(function(t){if(t.relased&&String(t.relased)!==String((item.release_date||'').slice(0,4)))return;var qq=t.quality||0,q='',rk=qq;
+if(qq>=2160)q='4K';else if(qq>=1080)q='1080p';else if(qq>=720)q='720p';else if(qq>0)q=qq+'p';
 if(rk>rank){rank=rk;best=q;}});
 try{localStorage.setItem(ck,best);}catch(e){}show(best);},function(){});}
 setInterval(function(){document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom>-200&&r.top<window.innerHeight+200)quality(c);});},1500);
