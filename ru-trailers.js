@@ -12,7 +12,7 @@
 
     function request(url, ok, fail) {
         var r = new Lampa.Reguest();
-        r.timeout(4000);
+        r.timeout(30000);
         r.silent(url, ok, fail);
     }
 
@@ -36,8 +36,14 @@
             title: 'Трейлеры на русском',
             items: playlist,
             onSelect: function (a) {
-                Lampa.Player.play(a);
-                Lampa.Player.playlist(playlist);
+                Lampa.Noty.show('Загружаю трейлер...');
+                request('http://192.168.0.208:8899/?id=' + a.id, function (data) {
+                    if (data && data.url) {
+                        var item = { title: a.title, url: data.url, iptv: true };
+                        Lampa.Player.play(item);
+                        Lampa.Player.playlist([item]);
+                    } else { Lampa.Player.play(a); Lampa.Player.playlist(playlist); }
+                }, function () { Lampa.Player.play(a); Lampa.Player.playlist(playlist); });
             },
             onBack: function () { Lampa.Controller.toggle('full_start'); }
         });
