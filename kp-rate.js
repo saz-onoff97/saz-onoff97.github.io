@@ -7,7 +7,7 @@
     var TTL = 7 * 24 * 3600 * 1000;
     var queue = [], active = 0, MAX = 6;
     var pending = {};
-    function apiKey() { return String(Lampa.Storage.get('rating_kp_api_key', '') || Lampa.Storage.get('source_api_key', '') || '').trim(); }
+    function apiKey() { return String(Lampa.Storage.get('rating_kp_api_key', '') || Lampa.Storage.get('source_api_key', '') || '6cf5b235-b0f3-4614-ae0d-99c080e16a9b').trim(); }
     function cache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch (e) { return {}; } }
     function cacheSet(id, kp) { var c = cache(); c[id] = { kp: kp, t: Date.now() }; try { localStorage.setItem(CACHE_KEY, JSON.stringify(c)); } catch (e) {} }
     function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/gi, ' ').trim(); }
@@ -47,6 +47,23 @@
     }
     function process(card) { var item = card.card_data; if (!item || !item.id || card.dataset.kpRate === String(item.id)) return; card.dataset.kpRate = String(item.id); fetchKp(item, function (kp) { if (kp > 0) badge(card, kp); else delete card.dataset.kpRate; }); }
     function scan() { document.querySelectorAll('.card').forEach(process); }
-    function start() { Lampa.SettingsApi.addParam({ component: 'interface', param: { name: 'rating_kp_api_key', type: 'input', default: '' }, field: { name: 'Ключ Кинопоиска (kinopoiskapiunofficial.tech)' } }); new MutationObserver(function () { scan(); }).observe(document.body, { childList: true, subtree: true }); setInterval(scan, 1500); scan(); }
+    function start() {
+        Lampa.SettingsApi.addParam({
+            component: 'interface',
+            param: { name: 'kp_rate_key_trigger', type: 'trigger', default: false },
+            field: { name: 'Ключ Кинопоиска', description: apiKey() ? 'Ключ задан' : 'Нажми и вставь ключ с kinopoiskapiunofficial.tech' },
+            onChange: function () {
+                Lampa.Input.edit({
+                    title: 'Ключ Кинопоиска',
+                    nosave: true,
+                    value: apiKey(),
+                    nomic: true
+                }, function (raw) {
+                    Lampa.Storage.set('rating_kp_api_key', String(raw || '').trim());
+                    document.querySelectorAll('.card').forEach(function (c) { delete c.dataset.kpRate; });
+                    scan();
+                });
+            }
+        }); new MutationObserver(function () { scan(); }).observe(document.body, { childList: true, subtree: true }); setInterval(scan, 1500); scan(); }
     if (window.appready) start(); else Lampa.Listener.follow('app', function (e) { if (e.type === 'ready') start(); });
 })();
