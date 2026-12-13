@@ -39,7 +39,7 @@
                 Lampa.Noty.show('Загружаю трейлер...');
                 request('http://192.168.0.208:8899/?id=' + a.id, function (data) {
                     if (data && data.url) {
-                        var item = { title: a.title, url: 'http://192.168.0.208:8899/?play=1&id=' + a.id, iptv: true, headers: {'User-Agent':'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip'} };
+                        var item = { title: a.title, url: 'http://192.168.0.208:8899/?play=1&id=' + a.id, internal: true, headers: {'User-Agent':'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip'} };
                         Lampa.Player.play(item);
                         Lampa.Player.playlist([item]);
                     } else { Lampa.Player.play(a); Lampa.Player.playlist(playlist); }
