@@ -4,6 +4,7 @@ mkdir -p $HOME/.config/yt-dlp && echo "--js-runtimes quickjs:$PREFIX/bin/qjs" > 
 pip install -U "yt-dlp[default]"
 cat > ~/yt_server.py <<'PY'
 from http.server import BaseHTTPRequestHandler,HTTPServer
+import urllib.request
 from urllib.parse import urlparse,parse_qs
 import subprocess,json
 class H(BaseHTTPRequestHandler):
@@ -17,6 +18,20 @@ class H(BaseHTTPRequestHandler):
                 lines=r.stdout.strip().splitlines()
                 if lines: out['url']=lines[0]
             except Exception as e: out['error']=str(e)
+        if q.get('play'):
+            if out.get('url'):
+                req=urllib.request.Request(out['url'],headers={'User-Agent':'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip'})
+                try:
+                    with urllib.request.urlopen(req,timeout=30) as resp:
+                        self.send_response(200)
+                        self.send_header('Content-Type','video/mp4')
+                        self.end_headers()
+                        while True:
+                            chunk=resp.read(65536)
+                            if not chunk: break
+                            self.wfile.write(chunk)
+                except Exception: pass
+                return
         body=json.dumps(out).encode()
         self.send_response(200)
         self.send_header('Content-Type','application/json')
