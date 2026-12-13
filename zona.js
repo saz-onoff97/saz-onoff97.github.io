@@ -9,8 +9,8 @@ c.create=function(){var _t=this;this.activity.loader(true);load(object.page||1,f
 c.nextPageReuest=function(object,resolve,reject){load(object.page,function(items){resolve({results:items,total_pages:PAGES.length,total_results:1000});});};
 return c;}
 
-function quality(card){var item=card.card_data;if(!item||card.dataset.q)return;card.dataset.q='1';
-var ck='zona_q2_'+item.id,cached=null;try{cached=localStorage.getItem(ck);}catch(e){}
+function quality(card){var item=card.card_data||{};if(card.dataset.q)return;card.dataset.q='1';var titleEl=card.querySelector('.card__title');item={id:item.id||(titleEl?titleEl.textContent:''),title:item.title||(titleEl?titleEl.textContent.trim():''),release_date:item.release_date||'2026'};if(!item.title)return;
+var ck='zona_q3_'+item.id,cached=null;try{cached=localStorage.getItem(ck);}catch(e){}
 function show(q){if(!q)return;var v=card.querySelector('.card__view')||card;if(v.querySelector('.zona-q'))return;
 var el=document.createElement('div');el.className='zona-q';el.textContent=q;
 el.style.cssText='position:absolute;left:.4em;bottom:.4em;z-index:6;background:#ffd400;color:#000;border-radius:.25em;padding:.15em .45em;font-size:.95em;font-weight:800';
