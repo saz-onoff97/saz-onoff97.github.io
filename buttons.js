@@ -11,3 +11,5 @@ var btns=r.find('.full-start-new__buttons .selector,.full-start__buttons .select
 r.find('.btn-trailer').each(function(){var el=this;['hover:enter','click'].forEach(function(ev){el.addEventListener(ev,function(e){e.stopImmediatePropagation();e.preventDefault();if(window.ru_trailers_open)window.ru_trailers_open(e_movie,false);},true);});});
 });}
 if(window.appready)start();else Lampa.Listener.follow('app',function(e){if(e.type==='ready')start();});})();
+
+//v2
