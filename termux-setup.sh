@@ -3,7 +3,7 @@ pkg update -y && pkg install -y python quickjs
 mkdir -p $HOME/.config/yt-dlp && echo "--js-runtimes quickjs:$PREFIX/bin/qjs" > $HOME/.config/yt-dlp/config
 pip install -U "yt-dlp[default]"
 cat > ~/yt_server.py <<'PY'
-from http.server import BaseHTTPRequestHandler,HTTPServer
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import urllib.request
 from urllib.parse import urlparse,parse_qs
 import subprocess,json
@@ -45,6 +45,6 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
     def log_message(self,*a): pass
-HTTPServer(('0.0.0.0',8899),H).serve_forever()
+ThreadingHTTPServer(('0.0.0.0',8899),H).serve_forever()
 PY
 echo "Готово. Запуск: python ~/yt_server.py"
