@@ -38,7 +38,7 @@
             onSelect: function (a) {
                 var useYoutube = false;
                 try { useYoutube = true; } catch (e) {}
-                if (window.Android && Android.openYoutube) Android.openYoutube(a.id);
+                Lampa.Android.openYoutube(a.id);
             },
             onBack: function () { Lampa.Controller.toggle('full_start'); }
         });
