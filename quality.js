@@ -15,7 +15,7 @@ el.style.cssText='position:absolute;left:.4em;bottom:.4em;z-index:6;background:#
 if(getComputedStyle(v).position==='static')v.style.position='relative';v.appendChild(el);
 var d=document.createElement('div');d.className='zona-dub';d.textContent=(qq[1]||RU[title])?'ДУБЛЯЖ':'MVO';
 d.style.cssText='position:absolute;left:.4em;bottom:2.2em;z-index:6;background:'+(d.textContent==='MVO'?'#c62828':'#2e9e4f')+';color:#fff;border-radius:.25em;padding:.15em .45em;font-size:.8em;font-weight:800';v.appendChild(d);}
-function scan(){document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom>-200&&r.top<window.innerHeight+200)badge(c);});}
+function scan(){document.querySelectorAll('.card,.card__title').forEach(function(el){var c=el.classList.contains('card')?el:el.closest('.card')||el.parentElement.parentElement;if(c)badge(c);});document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom>-200&&r.top<window.innerHeight+200)badge(c);});}
 Lampa.Listener.follow('full',function(e){if(e.type!=='complite'||!e.data||!e.data.movie)return;var m=e.data.movie,title=m.title||m.name||'';var render=e.object.activity.render();
 function show(qq){var line=render.find('.full-start-new__rate-line,.full-start__rate-line').first();if(!line.length||line.find('.q-full').length)return;
 var q=document.createElement('div');q.className='q-full';q.textContent=qq[0];q.style.cssText='display:inline-flex;align-items:center;background:#ffd400;color:#000;border-radius:.5em;padding:.25em .6em;font-weight:800;margin-left:.5em';
