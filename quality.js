@@ -15,7 +15,7 @@ var v=card.querySelector('.card__view')||card;if(v.querySelector('.zona-q'))retu
 var el=document.createElement('div');el.className='zona-q';el.textContent=qq[0];
 el.style.cssText='position:absolute;left:.4em;bottom:.4em;z-index:6;background:#ffd400;color:#000;border-radius:.25em;padding:.15em .45em;font-size:.95em;font-weight:800';
 if(getComputedStyle(v).position==='static')v.style.position='relative';v.appendChild(el);
-var d=document.createElement('div');d.className='zona-dub';d.textContent=(qq[0]!=='Скоро!'&&(qq[1]||RU[title]||(card.card_data&&card.card_data.original_language==='ru')))?'ДУБЛЯЖ':'MVO';
+if(qq[0]==='Скоро!')return;var d=document.createElement('div');d.className='zona-dub';d.textContent=(qq[0]!=='Скоро!'&&(qq[1]||RU[title]||(card.card_data&&card.card_data.original_language==='ru')))?'ДУБЛЯЖ':'MVO';
 d.style.cssText='position:absolute;left:.4em;bottom:2.2em;z-index:6;background:'+(d.textContent==='MVO'?'#c62828':'#2e9e4f')+';color:#fff;border-radius:.25em;padding:.15em .45em;font-size:.8em;font-weight:800';v.appendChild(d);}
 function scan(){document.querySelectorAll('.card,.card__title').forEach(function(el){var c=el.classList.contains('card')?el:el.closest('.card')||el.parentElement.parentElement;if(c)badge(c);});document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom>-200&&r.top<window.innerHeight+200)badge(c);});}
 Lampa.Listener.follow('full',function(e){if(e.type!=='complite'||!e.data||!e.data.movie)return;var m=e.data.movie,title=m.title||m.name||'';var render=e.object.activity.render();
