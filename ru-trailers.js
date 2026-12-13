@@ -36,7 +36,13 @@
             title: 'Трейлеры на русском',
             items: playlist,
             onSelect: function (a) {
-                if (window.Android && Android.openYoutube) Android.openYoutube(JSON.stringify({id:a.id})); else { Lampa.Player.play(a); Lampa.Player.playlist(playlist); }
+                var useYoutube = false;
+                try { useYoutube = Lampa.Storage.field('player_launch_trailers') == 'youtube'; } catch (e) {}
+                if (useYoutube && window.Android && Android.openYoutube) {
+                    try { Android.openYoutube(a.id); return; } catch (e) {}
+                }
+                Lampa.Player.play(a);
+                Lampa.Player.playlist(playlist);
             },
             onBack: function () { Lampa.Controller.toggle('full_start'); }
         });
@@ -106,4 +112,4 @@
     });
 })();
 
-//v2
+//v3-youtube-native-id
