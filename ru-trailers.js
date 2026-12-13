@@ -37,7 +37,7 @@
             items: playlist,
             onSelect: function (a) {
                 var useYoutube = false;
-                try { useYoutube = Lampa.Storage.field('player_launch_trailers') == 'youtube'; } catch (e) {}
+                try { useYoutube = true; } catch (e) {}
                 if (useYoutube && window.Android && Android.openYoutube) {
                     try { Android.openYoutube(a.id); return; } catch (e) {}
                 }
