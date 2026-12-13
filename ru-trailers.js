@@ -59,20 +59,15 @@
         var title = movie.title || movie.name || '';
         var year = (movie.release_date || movie.first_air_date || '').slice(0, 4);
         var q = encodeURIComponent(title + ' ' + year + ' русский трейлер');
-        var i = 0;
-        (function next() {
-            if (i >= INVIDIOUS.length) return done([]);
-            request(INVIDIOUS[i++] + '/api/v1/search?q=' + q + '&type=video&region=RU&hl=ru',
-                function (data) {
-                    var items = (data || []).filter(function (v) {
-                        return v.videoId && /трейлер|тизер|trailer|teaser/i.test(v.title || '') &&
-                            (!v.lengthSeconds || (v.lengthSeconds > 30 && v.lengthSeconds < 600));
-                    }).slice(0, 10).map(function (v) {
-                        return { id: v.videoId, title: v.title, subtitle: v.author };
-                    });
-                    items.length ? done(items) : next();
-                }, next);
-        })();
+        request('https://yt-proxy.downface1.workers.dev/?q=' + q,
+            function (data) {
+                var items = (data || []).filter(function (v) {
+                    return v.videoId && /трейлер|тизер|trailer|teaser/i.test(v.title || '');
+                }).slice(0, 10).map(function (v) {
+                    return { id: v.videoId, title: v.title, subtitle: 'YouTube' };
+                });
+                done(items);
+            }, function () { done([]); });
     }
 
     function load(movie, isTv, done) {
