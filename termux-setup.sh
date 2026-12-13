@@ -15,7 +15,7 @@ class H(BaseHTTPRequestHandler):
         out={'url':CACHE.get(vid)}
         if vid and not out['url']:
             try:
-                r=subprocess.run(['yt-dlp','--extractor-args','youtube:player_client=android_vr','-f','95/94/93/18/best','-g','https://www.youtube.com/watch?v='+vid],capture_output=True,text=True,timeout=60)
+                r=subprocess.run(['yt-dlp','-f','95/94/93/18/best','-g','https://www.youtube.com/watch?v='+vid],capture_output=True,text=True,timeout=60)
                 lines=r.stdout.strip().splitlines()
                 if lines: out['url']=lines[0]; CACHE[vid]=lines[0]
             except Exception as e: out['error']=str(e)
