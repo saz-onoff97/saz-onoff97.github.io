@@ -36,7 +36,7 @@
             title: 'Трейлеры на русском',
             items: playlist,
             onSelect: function (a) {
-                if (window.Android) { for (var k in Android) { if (/youtube|open|browser|intent/i.test(k)) try { Android[k]('https://www.youtube.com/watch?v=' + a.id); } catch (e) {} } }
+                Lampa.Player.play(a); Lampa.Player.playlist(playlist);
             },
             onBack: function () { Lampa.Controller.toggle('full_start'); }
         });
