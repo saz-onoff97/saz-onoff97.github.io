@@ -25,5 +25,5 @@ function start(){Lampa.Component.add('zona2026',comp);
 var li=$('<li class="menu__item selector"><div class="menu__ico">Z</div><div class="menu__text">Зона</div></li>');
 li.on('hover:enter',function(){Lampa.Activity.push({title:'Популярные фильмы 2026',component:'zona2026',page:1});});
 $('.menu .menu__list').eq(0).append(li);
-setTimeout(function(){Lampa.Activity.push({title:'Популярные фильмы 2026',component:'zona2026',page:1});},800);}
+setTimeout(function(){Lampa.Activity.replace({title:'Популярные фильмы 2026',component:'zona2026',page:1});},800);}
 if(window.appready)start();else Lampa.Listener.follow('app',function(e){if(e.type==='ready')start();});})();
