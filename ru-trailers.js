@@ -38,11 +38,7 @@
             onSelect: function (a) {
                 var useYoutube = false;
                 try { useYoutube = true; } catch (e) {}
-                if (useYoutube && window.Android && Android.openYoutube) {
-                    try { Android.openYoutube(a.id); return; } catch (e) {}
-                }
-                Lampa.Player.play(a);
-                Lampa.Player.playlist(playlist);
+                if (window.Android && Android.openYoutube) Android.openYoutube(a.id);
             },
             onBack: function () { Lampa.Controller.toggle('full_start'); }
         });
