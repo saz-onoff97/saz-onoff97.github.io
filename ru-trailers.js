@@ -36,14 +36,7 @@
             title: 'Трейлеры на русском',
             items: playlist,
             onSelect: function (a) {
-                Lampa.Noty.show('Загружаю трейлер...');
-                request('http://192.168.0.208:8899/?id=' + a.id, function (data) {
-                    if (data && data.url) {
-                        var item = { title: a.title, url: data.url, iptv: true, headers: {'User-Agent':'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip'} };
-                        Lampa.Player.play(item);
-                        Lampa.Player.playlist([item]);
-                    } else { Lampa.Player.play(a); Lampa.Player.playlist(playlist); }
-                }, function () { Lampa.Player.play(a); Lampa.Player.playlist(playlist); });
+                window.location.href = 'https://www.youtube.com/watch?v=' + a.id;
             },
             onBack: function () { Lampa.Controller.toggle('full_start'); }
         });
