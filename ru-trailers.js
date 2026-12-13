@@ -12,7 +12,7 @@
 
     function request(url, ok, fail) {
         var r = new Lampa.Reguest();
-        r.timeout(12000);
+        r.timeout(4000);
         r.silent(url, ok, fail);
     }
 
