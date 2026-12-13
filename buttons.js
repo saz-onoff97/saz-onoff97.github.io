@@ -7,5 +7,7 @@ el.addEventListener('mouseleave',function(){el.style.transform='';el.style.boxSh
 function start(){var st=document.createElement('style');st.textContent='.btn-torrent.focus{transform:scale(1.06);box-shadow:0 0 1.2em rgba(39,194,76,.9);background:linear-gradient(135deg,#27c24c,#4be06f)!important}.btn-trailer.focus{transform:scale(1.06);box-shadow:0 0 1.2em rgba(80,180,255,.95);background:linear-gradient(135deg,#2f8cff,#6fc4ff)!important}';document.head.appendChild(st);
 Lampa.Listener.follow('full',function(e){if(e.type!=='complite')return;setTimeout(function(){var r=e.object.activity.render();
 var btns=r.find('.full-start-new__buttons .selector,.full-start__buttons .selector,.full-start__button,.full-start-new__button');btns.each(function(i){var c=this.className||'';if(/torrent/i.test(c)||i===0)style(this,'torrent','Торрент');else if(/trailer/i.test(c)||i===1)style(this,'trailer',/ru_trailer/.test(c)?'Трейлер RU':'Трейлер');});
-},300);});}
+},300);
+r.find('.btn-trailer').off('hover:enter.btn').on('hover:enter.btn',function(){var t=r.find('.view--ru_trailer');if(t.length&&!t.hasClass('btn-trailer'))t.trigger('hover:enter');});
+});}
 if(window.appready)start();else Lampa.Listener.follow('app',function(e){if(e.type==='ready')start();});})();
