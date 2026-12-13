@@ -12,10 +12,11 @@ var tries=['https://cors.eu.org/'+url,'https://api.codetabs.com/v1/proxy?quest='
 r.silent(tries[i],function(d){var html=typeof d==='string'?d:'';var items=parseZona(html);if(items.length>10)cb(items);else next(i+1);},function(){next(i+1);},true);})(0);}
 function loadLive(page,cb){var ck='zona_live_'+page;try{var c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<43200000)return cb(c.v);}catch(e){}
 fetchPage(page,function(items){if(items){try{localStorage.setItem(ck,JSON.stringify({v:items,t:Date.now()}));}catch(e){}cb(items);}else cb(null);});}
-function load(page,cb){loadLive(page,function(live){var LIST=live||PAGES[page-1]||[];var out=new Array(LIST.length),left=LIST.length;if(!left)return cb([]);
+function load(page,cb){var ck='zona_cards_'+page;try{var c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<43200000)return cb(c.v);}catch(e){}
+loadLive(page,function(live){var LIST=live||PAGES[page-1]||[];var out=new Array(LIST.length),left=LIST.length;if(!left)return cb([]);
 LIST.forEach(function(z,i){var r=new Lampa.Reguest();r.timeout(10000);
 var url='https://api.themoviedb.org/3/search/movie?api_key='+Lampa.TMDB.key()+'&language=ru-RU&query='+encodeURIComponent(z[0])+'&year='+z[2];
-r.silent(url,function(d){var it=(d.results||[])[0];if(it){it.title=z[0];if(it.original_language==='ru'&&window.zona_ru)window.zona_ru(z[0]);it.vote_average=z[1];it.kp_rating=z[1];it.zona_quality=z[3]||'';out[i]=it;}if(--left===0)cb(out.filter(Boolean));},function(){if(--left===0)cb(out.filter(Boolean));});});});}
+r.silent(url,function(d){var it=(d.results||[])[0];if(it){it.title=z[0];if(it.original_language==='ru'&&window.zona_ru)window.zona_ru(z[0]);it.vote_average=z[1];it.kp_rating=z[1];it.zona_quality=z[3]||'';out[i]=it;}if(--left===0){var res=out.filter(Boolean);try{localStorage.setItem(ck,JSON.stringify({v:res,t:Date.now()}));}catch(e){}cb(res);}},function(){if(--left===0){var res=out.filter(Boolean);try{localStorage.setItem(ck,JSON.stringify({v:res,t:Date.now()}));}catch(e){}cb(res);}});});});}
 function comp(object){var c=new Lampa.InteractionCategory(object);
 c.create=function(){var _t=this;this.activity.loader(true);load(object.page||1,function(items){_t.build({results:items,total_pages:PAGES.length,total_results:1000});});};
 c.nextPageReuest=function(object,resolve,reject){load(object.page,function(items){resolve({results:items,total_pages:PAGES.length,total_results:1000});});};
