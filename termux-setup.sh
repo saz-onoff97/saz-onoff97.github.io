@@ -7,16 +7,17 @@ from http.server import BaseHTTPRequestHandler,HTTPServer
 import urllib.request
 from urllib.parse import urlparse,parse_qs
 import subprocess,json
+CACHE={}
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
         q=parse_qs(urlparse(self.path).query)
         vid=(q.get('id') or [''])[0]
-        out={'url':None}
-        if vid:
+        out={'url':CACHE.get(vid)}
+        if vid and not out['url']:
             try:
                 r=subprocess.run(['yt-dlp','--extractor-args','youtube:player_client=android_vr','-f','18/95/94/93/best','-g','https://www.youtube.com/watch?v='+vid],capture_output=True,text=True,timeout=60)
                 lines=r.stdout.strip().splitlines()
-                if lines: out['url']=lines[0]
+                if lines: out['url']=lines[0]; CACHE[vid]=lines[0]
             except Exception as e: out['error']=str(e)
         if q.get('play'):
             if out.get('url'):
