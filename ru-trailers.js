@@ -36,20 +36,8 @@
             title: 'Трейлеры на русском',
             items: playlist,
             onSelect: function (a) {
-                Lampa.Noty.show('Загружаю трейлер...');
-                request(INVIDIOUS[0] + '/api/v1/videos/' + a.id, function (data) {
-                    if (data && data.hlsUrl) {
-                        var item = { title: a.title, url: data.hlsUrl, iptv: true };
-                        Lampa.Player.play(item);
-                        Lampa.Player.playlist([item]);
-                    } else {
-                        Lampa.Player.play(a);
-                        Lampa.Player.playlist(playlist);
-                    }
-                }, function () {
-                    Lampa.Player.play(a);
-                    Lampa.Player.playlist(playlist);
-                });
+                Lampa.Player.play(a);
+                Lampa.Player.playlist(playlist);
             },
             onBack: function () { Lampa.Controller.toggle('full_start'); }
         });
