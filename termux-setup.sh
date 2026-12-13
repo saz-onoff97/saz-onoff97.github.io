@@ -12,7 +12,7 @@ class H(BaseHTTPRequestHandler):
         out={'url':None}
         if vid:
             try:
-                r=subprocess.run(['yt-dlp','-f','18/best[ext=mp4]','-g','https://www.youtube.com/watch?v='+vid],capture_output=True,text=True,timeout=60)
+                r=subprocess.run(['yt-dlp','-f','best[protocol^=m3u8]/best','-g','https://www.youtube.com/watch?v='+vid],capture_output=True,text=True,timeout=60)
                 lines=r.stdout.strip().splitlines()
                 if lines: out['url']=lines[0]
             except Exception as e: out['error']=str(e)
