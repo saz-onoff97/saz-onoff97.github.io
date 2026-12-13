@@ -3,7 +3,7 @@ var PAGES=[[["Голодные игры: Рассвет Жатвы", 7.5, 2026, 
 var RU={};function load(page,cb){var LIST=PAGES[page-1]||[];var out=new Array(LIST.length),left=LIST.length;if(!left)return cb([]);
 LIST.forEach(function(z,i){var r=new Lampa.Reguest();r.timeout(10000);
 var url='https://api.themoviedb.org/3/search/movie?api_key='+Lampa.TMDB.key()+'&language=ru-RU&query='+encodeURIComponent(z[0])+'&year='+z[2];
-r.silent(url,function(d){var it=(d.results||[])[0];if(it){it.title=z[0];if(it.original_language==='ru')RU[z[0]]=1;it.vote_average=z[1];it.kp_rating=z[1];it.zona_quality=z[3]||'';it.quality=z[3]||'';out[i]=it;}if(--left===0)cb(out.filter(Boolean));},function(){if(--left===0)cb(out.filter(Boolean));});});}
+r.silent(url,function(d){var it=(d.results||[])[0];if(it){it.title=z[0];if(it.original_language==='ru')RU[z[0]]=1;it.vote_average=z[1];it.kp_rating=z[1];it.zona_quality=z[3]||'';out[i]=it;}if(--left===0)cb(out.filter(Boolean));},function(){if(--left===0)cb(out.filter(Boolean));});});}
 function comp(object){var c=new Lampa.InteractionCategory(object);
 c.create=function(){var _t=this;this.activity.loader(true);load(object.page||1,function(items){_t.build({results:items,total_pages:PAGES.length,total_results:1000});});};
 c.nextPageReuest=function(object,resolve,reject){load(object.page,function(items){resolve({results:items,total_pages:PAGES.length,total_results:1000});});};
@@ -11,9 +11,11 @@ return c;}
 
 var QMAP={};PAGES.forEach(function(pg){pg.forEach(function(z){QMAP[z[0]]=[z[3],z[4]];});});
 function quality(card){if(card.dataset.q)return;var t=card.querySelector('.card__title');if(!t)return;card.dataset.q='1';var qq=QMAP[t.textContent.trim()];if(!qq)return;var q=qq[0]||'—';
-var v=card.querySelector('.card__view')||card;if(v.querySelector('.zona-dub'))return;
+var v=card.querySelector('.card__view')||card;if(v.querySelector('.zona-q'))return;var el=document.createElement('div');el.className='zona-q';el.textContent=q;
+el.style.cssText='position:absolute;left:.4em;bottom:.4em;z-index:6;background:#ffd400;color:#000;border-radius:.25em;padding:.15em .45em;font-size:.95em;font-weight:800';
+v.appendChild(el);
 if(getComputedStyle(v).position==='static')v.style.position='relative';var d=document.createElement('div');d.className='zona-dub';d.textContent=(qq[1]||RU[t.textContent.trim()])?'ДУБЛЯЖ':'MVO';if(true){
-d.style.cssText='position:absolute;left:.4em;bottom:.4em;z-index:6;background:'+(d.textContent==='MVO'?'#c62828':'#2e9e4f')+';color:#fff;border-radius:.25em;padding:.15em .45em;font-size:.8em;font-weight:800';v.appendChild(d);}}
+d.style.cssText='position:absolute;left:.4em;bottom:2.2em;z-index:6;background:'+(d.textContent==='MVO'?'#c62828':'#2e9e4f')+';color:#fff;border-radius:.25em;padding:.15em .45em;font-size:.8em;font-weight:800';v.appendChild(d);}}
 setInterval(function(){document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom>-200&&r.top<window.innerHeight+200)quality(c);});},1500);
 function start(){Lampa.Component.add('zona2026',comp);
 var li=$('<li class="menu__item selector"><div class="menu__ico">Z</div><div class="menu__text">Зона</div></li>');
