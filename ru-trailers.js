@@ -38,7 +38,7 @@
             onSelect: function (a) {
                 var useYoutube = false;
                 try { useYoutube = true; } catch (e) {}
-                Lampa.Android.openYoutube(a.id);
+                window.location.href='intent://www.youtube.com/watch?v='+a.id+'#Intent;scheme=https;package=org.smarttube.stable;end';
             },
             onBack: function () { Lampa.Controller.toggle('full_start'); }
         });
