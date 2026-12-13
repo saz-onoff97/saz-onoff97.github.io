@@ -36,7 +36,7 @@
             title: 'Трейлеры на русском',
             items: playlist,
             onSelect: function (a) {
-                window.location.href = 'https://www.youtube.com/watch?v=' + a.id;
+                window.location.href = 'intent://www.youtube.com/watch?v=' + a.id + '#Intent;scheme=https;package=app.smarttube.beta;end';
             },
             onBack: function () { Lampa.Controller.toggle('full_start'); }
         });
