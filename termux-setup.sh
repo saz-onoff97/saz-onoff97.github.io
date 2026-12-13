@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
-pkg update -y && pkg install -y python nodejs
-mkdir -p $HOME/.config/yt-dlp && echo "--js-runtimes node:$PREFIX/bin/node" > $HOME/.config/yt-dlp/config
-pip install -U yt-dlp
+pkg update -y && pkg install -y python quickjs
+mkdir -p $HOME/.config/yt-dlp && echo "--js-runtimes quickjs:$PREFIX/bin/qjs" > $HOME/.config/yt-dlp/config
+pip install -U "yt-dlp[default]"
 cat > ~/yt_server.py <<'PY'
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from urllib.parse import urlparse,parse_qs
