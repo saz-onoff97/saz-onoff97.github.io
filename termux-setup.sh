@@ -20,11 +20,16 @@ class H(BaseHTTPRequestHandler):
             except Exception as e: out['error']=str(e)
         if q.get('play'):
             if out.get('url'):
-                req=urllib.request.Request(out['url'],headers={'User-Agent':'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip'})
+                hdrs={'User-Agent':'com.google.android.youtube/19.09.37 (Linux; U; Android 11) gzip'}
+                if self.headers.get('Range'): hdrs['Range']=self.headers['Range']
+                req=urllib.request.Request(out['url'],headers=hdrs)
                 try:
                     with urllib.request.urlopen(req,timeout=30) as resp:
-                        self.send_response(200)
+                        self.send_response(resp.status)
                         self.send_header('Content-Type','video/mp4')
+                        self.send_header('Accept-Ranges','bytes')
+                        if resp.headers.get('Content-Length'): self.send_header('Content-Length',resp.headers['Content-Length'])
+                        if resp.headers.get('Content-Range'): self.send_header('Content-Range',resp.headers['Content-Range'])
                         self.end_headers()
                         while True:
                             chunk=resp.read(65536)
