@@ -3,7 +3,7 @@ var QMAP={"Голодные игры: Рассвет Жатвы": ["Скоро!"
 window.zona_ru=function(t){RU[t]=1;};
 function badge(card){var t=card.querySelector('.card__title');if(!t)return;if(card.dataset.q===t.textContent.trim())return;card.querySelectorAll('.zona-q,.zona-dub').forEach(function(e){e.remove();});var title=t.textContent.trim();var yr=(card.querySelector('.card__age')||{}).textContent||'';yr=String(yr).trim().slice(0,4);var qq=QMAP[title];card.dataset.q=title;
 if(!qq){var ck='quality_'+title+'_'+yr;try{var cc=JSON.parse(localStorage.getItem(ck)||'null');if(cc&&Date.now()-cc.t<86400000)qq=cc.v;}catch(e){}}
-if(!qq){fetch('https://jacred.su/api/v1.0/torrents?search='+encodeURIComponent(title)).then(function(r){return r.json();}).then(function(d){
+if(!qq){var v0=card.querySelector('.card__view')||card;var ph=document.createElement('div');ph.className='zona-q';ph.textContent='…';ph.style.cssText='position:absolute;left:.4em;bottom:.4em;z-index:6;background:#ffd400;color:#000;border-radius:.25em;padding:.15em .45em;font-weight:800';if(getComputedStyle(v0).position==='static')v0.style.position='relative';v0.appendChild(ph);fetch('https://jacred.su/api/v1.0/torrents?search='+encodeURIComponent(title)).then(function(r){return r.json();}).then(function(d){
 var list=Array.isArray(d)?d:[];var best=0,dub=0,ts=false;
 list.forEach(function(t){if(yr&&t.relased&&String(t.relased)!==yr)return;best=Math.max(best,t.quality||0);if((t.voices||[]).indexOf('Дубляж')>-1)dub=1;if(/\b(TS|TSRip|TeleSynch|TeleCine|CAM|HDCAM)\b/i.test(t.title||''))ts=true;});
 var q=best<720&&ts?'Скоро!':best>=2160?'4K':best>=1440?'2K':best>=1080?'HD':best>=480?'SD':'Скоро!';
