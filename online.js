@@ -1,7 +1,7 @@
-//v17-no-dead-rows
+//v18-active-movie
 (function(){if(window.own_online_plugin)return;window.own_online_plugin=true;
 var SERVER='https://yt-proxy.downface1.workers.dev/online';
-window.pb_online_open=function(movie){
+window.pb_online_open=function(movie){try{var a=Lampa.Activity.active();if(a&&a.movie)movie=a.movie;}catch(e){}
  if(!movie)return;
  Lampa.Noty.show('Ищу онлайн-ссылки…');
  var kp=movie.kinopoisk_id||movie.kp_id||movie.id_kp||'';
