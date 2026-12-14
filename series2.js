@@ -5,6 +5,7 @@ function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
 var current=null;
 try{var CM=Lampa.Maker.map('Card');var oo=CM.Card.onVisible;CM.Card.onVisible=function(){oo.apply(this,arguments);try{window.__sdata=window.__sdata||{};var d=this.data||this.card_data||{};var tt=d.title||d.name||'';if(tt)window.__sdata[tt]=d;}catch(e){}};}catch(e){}
 document.addEventListener('click',function(ev){var c=ev.target.closest&&ev.target.closest('.card');if(c){var tt=c.querySelector('.card__title');if(tt)current={title:tt.textContent.trim()};}},true);
+try{Lampa.Listener.follow('line',function(e){if(e.data&&e.data.card)badge(e.data.card);});}catch(e){}
 try{Lampa.Listener.follow('full',function(e){if(e.type==='complite'&&e.data&&e.data.movie){current=e.data.movie;setTimeout(function(){fullBadge(e);},600);}});}catch(e){}
 function recFor(title,data){
  var d=load();var rec=d[title]||null;
@@ -31,9 +32,9 @@ function fullBadge(e){
  el.style.cssText='display:inline-flex;align-items:center;background:rgba(255,255,255,.15);color:#fff;border-radius:.5em;padding:.25em .6em;font-weight:800;margin-left:.5em';
  line.append(el);}catch(err){}
 }
-function parserScan(){try{if(window.Lampa&&Lampa.Noty&&!window.__sdbg){window.__sdbg=1;setTimeout(function(){Lampa.Noty.show('Серии: '+(current?current.title||current.name:'нет сериала')+' | '+(document.body.innerText.match(/Torrent\s*[•·]\s*Сезон\s*\d+\s*[•·]\s*Серия\s*\d+/)||['нет строки'])[0]);},3000);}}catch(e){}
+function parserScan(){
  try{var m=document.body.innerText.match(/Torrent\s*[•·]\s*Сезон\s*(\d+)\s*[•·]\s*Серия\s*(\d+)/);
- if(m&&current){var title=current.title||current.name||'';if(title){var d=load();d[title]={s:+m[1],e:+m[2],t:Date.now()};save(d);}}}catch(e){}
+ var act=null;try{act=Lampa.Activity.active().card;}catch(e){}var cur=act||current;if(m&&cur){var title=cur.title||cur.name||'';if(title){var d=load();d[title]={s:+m[1],e:+m[2],t:Date.now()};save(d);}}}catch(e){}
 }
 function scan(){parserScan();document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom>-200&&r.top<window.innerHeight+200)badge(c);});}
 setInterval(scan,1200);scan();
