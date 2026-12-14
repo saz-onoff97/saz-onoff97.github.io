@@ -36,7 +36,7 @@ if(u.pathname==='/online'){
  }
  return new Response(JSON.stringify({items:out}),{headers:cors});
 }
-if(u.pathname.startsWith('/o/')||u.pathname==='/oevents'){const lr=await liteHandler(u);if(lr)return lr;}
+if(u.pathname.startsWith('/o/')||u.pathname==='/oevents'){const lr=await oHandler(u);if(lr)return lr;}
 const q=u.searchParams.get('q')||'';const r=await fetch('https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&hl=ru&gl=RU',{headers:{'User-Agent':'Mozilla/5.0'}});const t=await r.text();const out=[];const seen={};const re=/"videoId":"([\w-]{11})".*?"title":\{"runs":\[\{"text":"([^"]+)"/g;let m;while((m=re.exec(t))&&out.length<10){if(seen[m[1]])continue;seen[m[1]]=1;out.push({videoId:m[1],title:m[2]});}return new Response(JSON.stringify(out),{headers:cors});}}
 // ===== Online v2.0: протокол Lampac, все источники cinema.js =====
 const BALANSERS=[
@@ -122,7 +122,7 @@ async function probe(name,p){
   return null;
 }
 function paramsOf(u){const p={};for(const[k,v]of u.searchParams)p[k]=v;return p;}
-async function liteHandler(u){
+async function oHandler(u){
   const path=u.pathname;const p=paramsOf(u);
   const json=(o)=>new Response(JSON.stringify(o),{headers:{'Access-Control-Allow-Origin':'*','Content-Type':'application/json'}});
   const html=(s)=>new Response(s,{headers:{'Access-Control-Allow-Origin':'*','Content-Type':'text/html; charset=utf-8'}});
@@ -136,7 +136,7 @@ async function liteHandler(u){
     if(path==='/oevents')return json({online,pending:[],ready:true});
     return json(online);
   }
-  const m=path.match(/^\/lite\/([a-z0-9]+)(\/call)?$/);
+  const m=path.match(/^\/o\/([a-z0-9]+)(\/call)?$/);
   if(m){
     const name=m[1];
     if(m[2]){ // call: добыть прямую ссылку
