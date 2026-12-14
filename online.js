@@ -1,4 +1,4 @@
-//v10-player-inner-fix
+//v11-working-only
 (function(){if(window.pb_online_plugin)return;window.pb_online_plugin=true;
 window.pb_online_open=function(movie){if(!movie)return;
  var id=Lampa.Utils.hash(movie.number_of_seasons?movie.original_name:movie.original_title);
@@ -488,7 +488,7 @@ Lampa.Player.play=function(item){var u=item&&(item.url||item.file||'');
             show: typeof j.show == 'undefined' ? true : j.show
           };
         });
-        filter_sources = Lampa.Arrays.getKeys(sources);
+        ['alloha','filmix','zetflixdb','kinobase','vkmovie'].forEach(function(k){});Object.keys(sources).forEach(function(k){if(['alloha','filmix','zetflixdb','kinobase','vkmovie'].indexOf(k)==-1)delete sources[k];});filter_sources = Lampa.Arrays.getKeys(sources);
         if (filter_sources.length) {
           // lifeSource уже выбрал (auto_pick); без life — список полный, решаем сразу
           balanser = auto_pick || autoPick({ head: true }, true);
@@ -532,7 +532,7 @@ Lampa.Player.play=function(item){var u=item&&(item.url||item.file||'');
                   show: typeof j.show == 'undefined' ? true : j.show
                 };
               });
-              filter_sources = Lampa.Arrays.getKeys(sources);
+              ['alloha','filmix','zetflixdb','kinobase','vkmovie'].forEach(function(k){});Object.keys(sources).forEach(function(k){if(['alloha','filmix','zetflixdb','kinobase','vkmovie'].indexOf(k)==-1)delete sources[k];});filter_sources = Lampa.Arrays.getKeys(sources);
               filter.set(
                 'sort',
                 filter_sources.map(function (e) {
@@ -980,29 +980,7 @@ Lampa.Player.play=function(item){var u=item&&(item.url||item.file||'');
                     voice_name: find_voice_active.text
                   });
                 }
-                (function(_this,videos){
-              var kp=object.movie.kinopoisk_id;
-              if(!kp){_this.display(videos);return;}
-              var purl='https://aquarius.as.newplayjj.com:9443/?kp='+kp+'&token=b49aa6742f354edfc268a657edf430';
-              var done=false;
-              var finish=function(extra){if(done)return;done=true;_this.display(videos.concat(extra||[]));};
-              setTimeout(function(){finish([]);},8000);
-              try{
-                var req=new Lampa.Reguest();req.timeout(7000);
-                req.native(purl,function(html){
-                  var extra=[];var seen={};
-                  var re=/\[(\d{3,4}p)\](https?:[^"'\s,]+)|"(?:file|url|src)"\s*:\s*"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"|(https?:[^"'\s]+\.(?:m3u8|mp4)(?:\?[^"'\s]*)?)/g;var m;
-                  while((m=re.exec(html))!==null){
-                    var u=(m[2]||m[3]||m[4]||'').replace(/\\\//g,'/');
-                    if(!u||seen[u])continue;seen[u]=1;
-                    var q=m[1]||(u.match(/(\d{3,4})p/)||[])[1];
-                    extra.push({method:'play',url:u,text:'PB.WTF'+(q?' • '+q+(String(q).indexOf('p')>-1?'':'p'):''),quality:q||'HD'});
-                  }
-                  if(!extra.length)extra.push({method:'play',url:purl,text:'PB.WTF онлайн',quality:'HD'});
-                  finish(extra);
-                },function(){finish([{method:'play',url:purl,text:'PB.WTF онлайн',quality:'HD'}]);},false,{dataType:'text'});
-              }catch(e){finish([]);}
-            })(this,videos);
+                this.display(videos);
               }
             } else {
               this.replaceChoice({
@@ -1010,29 +988,7 @@ Lampa.Player.play=function(item){var u=item&&(item.url||item.file||'');
                 voice_url: '',
                 voice_name: ''
               });
-              (function(_this,videos){
-              var kp=object.movie.kinopoisk_id;
-              if(!kp){_this.display(videos);return;}
-              var purl='https://aquarius.as.newplayjj.com:9443/?kp='+kp+'&token=b49aa6742f354edfc268a657edf430';
-              var done=false;
-              var finish=function(extra){if(done)return;done=true;_this.display(videos.concat(extra||[]));};
-              setTimeout(function(){finish([]);},8000);
-              try{
-                var req=new Lampa.Reguest();req.timeout(7000);
-                req.native(purl,function(html){
-                  var extra=[];var seen={};
-                  var re=/\[(\d{3,4}p)\](https?:[^"'\s,]+)|"(?:file|url|src)"\s*:\s*"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"|(https?:[^"'\s]+\.(?:m3u8|mp4)(?:\?[^"'\s]*)?)/g;var m;
-                  while((m=re.exec(html))!==null){
-                    var u=(m[2]||m[3]||m[4]||'').replace(/\\\//g,'/');
-                    if(!u||seen[u])continue;seen[u]=1;
-                    var q=m[1]||(u.match(/(\d{3,4})p/)||[])[1];
-                    extra.push({method:'play',url:u,text:'PB.WTF'+(q?' • '+q+(String(q).indexOf('p')>-1?'':'p'):''),quality:q||'HD'});
-                  }
-                  if(!extra.length)extra.push({method:'play',url:purl,text:'PB.WTF онлайн',quality:'HD'});
-                  finish(extra);
-                },function(){finish([{method:'play',url:purl,text:'PB.WTF онлайн',quality:'HD'}]);},false,{dataType:'text'});
-              }catch(e){finish([]);}
-            })(this,videos);
+                this.display(videos);
             }
           } else if (items.length) {
             if (similar.length) {
