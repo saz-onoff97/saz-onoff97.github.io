@@ -77,6 +77,6 @@ function parserScan(){
  var cur=(act&&(act.card||act.movie||act.object))||current;if(!cur||!(cur.title||cur.name)){var tm=document.body.innerText.match(/Серия\s*\d+\s*\n([^\n(]+)/);if(tm)cur={title:tm[1].trim()};}
  if(cur){var title=cur.title||cur.name||'';if(title){var d=load();var prev=d[title];if(!prev||prev.s!==+m[1]||prev.e!==+m[2]){d[title]={s:+m[1],e:+m[2],t:Date.now()};save(d);recCache={};}}}}catch(e){}
 }
-function scan(){parserScan();try{var a=Lampa.Activity.active();if(a&&a.component==='full'&&a.card){var line=document.querySelector('.full-start-new__rate-line,.full-start__rate-line');var rec=recFor(a.card.title||a.card.name||'',a.card);if(line&&rec){var el=line.querySelector('.series-progress-full');if(el)var tot='';if(a.card.seasons){var sn=a.card.seasons.filter(function(x){return x.season_number===rec.s;})[0];if(sn&&sn.episode_count)tot=' из '+sn.episode_count;}el.textContent=rec.s+' сезон '+rec.e+tot+' серия';}}}catch(e){}document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom>-200&&r.top<window.innerHeight+200)badge(c);});}
+function scan(){parserScan();document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom>-200&&r.top<window.innerHeight+200)badge(c);});}
 setInterval(scan,1500);scan();
 })();
