@@ -1,4 +1,4 @@
-//v6-pb-variants-in-list
+//v7-alloha-default-pb
 (function(){if(window.pb_online_plugin)return;window.pb_online_plugin=true;
 window.pb_online_open=function(movie){if(!movie)return;
  var id=Lampa.Utils.hash(movie.number_of_seasons?movie.original_name:movie.original_title);
@@ -201,7 +201,7 @@ Lampa.Player.play=function(item){var u=item&&(item.url||item.file||'');
     }
 
     // какой балансер запускать; null — ещё ждём. final — проверка закончена (ready/таймаут)
-    function autoPick(json, final) {
+    function autoPick(json, final) { if(sources['alloha'] && sources['alloha'].show) return 'alloha';
       // лучший по приоритету известен, когда сервер прислал head (все приоритетнее проверены)
       var best = null;
       if (json.head || final) {
