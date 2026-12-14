@@ -70,6 +70,7 @@ function fullBadge(e){
  el.style.cssText='display:inline-flex;align-items:center;background:rgba(255,255,255,.15);color:#fff;border-radius:.5em;padding:.25em .6em;font-weight:800;margin-left:.5em';
  line.append(el);}catch(err){}
 }
+var tsRec={};function tsLoad(){fetch('http://f71eanw90.tsarea.tv:8880/viewed').then(function(r){return r.json();}).then(function(d){(d||[]).forEach(function(v){var m=String(v.file_name||v.title||'').match(/S(\d{1,2})E(\d{1,3})/i);if(m)tsRec[v.hash]={s:+m[1],e:+m[2]};});}).catch(function(){});}tsLoad();setInterval(tsLoad,60000);
 function parserScan(){
  try{var m=document.body.innerText.match(/Сезон\s*(\d+)[\s\S]{0,20}?Серия\s*(\d+)/);
  if(!m)return;
