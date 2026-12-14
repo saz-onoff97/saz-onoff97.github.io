@@ -1,4 +1,4 @@
-//v12-own-server
+//v13-reguest
 (function(){if(window.own_online_plugin)return;window.own_online_plugin=true;
 var SERVER='https://yt-proxy.downface1.workers.dev/online';
 function iframeComp(object){var comp=new Lampa.InteractionMain(object);
@@ -25,10 +25,10 @@ function listComp(object){var comp=new Lampa.InteractionMain(object);var movie=o
   html=$('<div style="position:absolute;inset:0;background:#111;overflow:auto;padding-top:2em"><div style="padding:2em;color:#fff;font-size:1.4em">Ищу онлайн-ссылки…</div></div>');
   this.activity.loader(false);
   var kp=movie.kinopoisk_id||movie.kp_id||movie.id_kp||'';
-  fetch(SERVER+'?kp='+encodeURIComponent(kp)+'&tmdb='+encodeURIComponent(movie.id||''))
-   .then(function(r){return r.json();})
-   .then(function(d){show((d&&d.items)||[]);})
-   .catch(function(){show([]);});
+  var req=new Lampa.Reguest();req.timeout(20000);
+  req.silent(SERVER+'?kp='+encodeURIComponent(kp)+'&tmdb='+encodeURIComponent(movie.id||''),
+   function(d){show((d&&d.items)||[]);},
+   function(){show([]);});
   return html;
  };
  comp.start=function(){};comp.pause=function(){};comp.stop=function(){};comp.render=function(){return this.create();};comp.destroy=function(){};return comp;}
