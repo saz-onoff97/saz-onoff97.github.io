@@ -8,7 +8,7 @@ var recCache={};
 try{var CM=Lampa.Maker.map('Card');var oo=CM.Card.onVisible;CM.Card.onVisible=function(){oo.apply(this,arguments);try{window.__sdata=window.__sdata||{};var d=this.data||this.card_data||{};var tt=d.title||d.name||'';if(tt)window.__sdata[tt]=d;}catch(e){}};}catch(e){}
 document.addEventListener('click',function(ev){var c=ev.target.closest&&ev.target.closest('.card');if(c){var tt=c.querySelector('.card__title');if(tt)current={title:tt.textContent.trim()};}},true);
 try{Lampa.Listener.follow('full',function(e){if(e.type==='complite'&&e.data&&e.data.movie){current=e.data.movie;var n=0;var iv=setInterval(function(){fullBadge(e);if(++n>=5)clearInterval(iv);},600);}});}catch(e){}
-function timelineRec(data){
+function timelineRec(data){try{var fv=JSON.parse(localStorage.getItem('file_view')||'{}');var best2=null;for(var h in fv){var r=fv[h];if(r&&r.card===('tv_'+data.id)&&r.season&&r.episode&&(!best2||(r.updated||0)>(best2.updated||0)))best2={s:r.season,e:r.episode,updated:r.updated||0};}if(best2)return best2;}catch(e){}
  if(!data||!data.original_name||!window.Lampa||!Lampa.Timeline||!Lampa.Timeline.watchedEpisode)return null;
  var cacheKey=(data.id||data.original_name)+'|'+data.original_name;
  var cached=recCache[cacheKey];
