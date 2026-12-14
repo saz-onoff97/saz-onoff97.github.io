@@ -4,6 +4,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e)
 function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
 var current=null;
 try{var CM=Lampa.Maker.map('Card');var oo=CM.Card.onVisible;CM.Card.onVisible=function(){oo.apply(this,arguments);try{window.__sdata=window.__sdata||{};var d=this.data||this.card_data||{};var tt=d.title||d.name||'';if(tt)window.__sdata[tt]=d;}catch(e){}};}catch(e){}
+document.addEventListener('click',function(ev){var c=ev.target.closest&&ev.target.closest('.card');if(c){var tt=c.querySelector('.card__title');if(tt)current={title:tt.textContent.trim()};}},true);
 try{Lampa.Listener.follow('full',function(e){if(e.type==='complite'&&e.data&&e.data.movie){current=e.data.movie;setTimeout(function(){fullBadge(e);},600);}});}catch(e){}
 function recFor(title,data){
  var d=load();var rec=d[title]||null;
