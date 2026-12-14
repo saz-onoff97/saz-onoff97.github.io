@@ -71,7 +71,7 @@ function fullBadge(e){
  line.append(el);}catch(err){}
 }
 function parserScan(){
- try{var m=document.body.innerText.match(/Torrent\s*[•·]\s*Сезон\s*(\d+)\s*[•·]\s*Серия\s*(\d+)/);
+ try{var m=document.body.innerText.match(/Сезон\s*(\d+)[\s\S]{0,20}?Серия\s*(\d+)/);
  if(!m)return;
  var act=null;try{act=Lampa.Activity.active();}catch(e){}
  var cur=(act&&(act.card||act.movie||act.object))||current;if(!cur||!(cur.title||cur.name)){var tm=document.body.innerText.match(/Серия\s*\d+\s*\n([^\n(]+)/);if(tm)cur={title:tm[1].trim()};}
