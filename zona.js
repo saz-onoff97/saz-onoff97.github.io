@@ -1,4 +1,4 @@
-//v2-live-no-embedded-focus-after-build
+//v3-live-text-request
 (function(){'use strict';if(window.zona_plugin)return;window.zona_plugin=true;
 function parseZona(html){var out=[],re=/results-item-title"[^>]*>(.*?)<\/div>[\s\S]*?<span>([\d.]+)<\/span>[\s\S]*?results-item-year">(\d+)/g,m;
 while((m=re.exec(html))!==null){var t=m[1].replace(/<[^>]+>/g,'').trim();out.push([t,parseFloat(m[2]),parseInt(m[3],10),'',0]);}return out;}
@@ -9,7 +9,7 @@ var tries=['https://yt-proxy.downface1.workers.dev/zona?page='+page+'&year='+yea
 'https://api.codetabs.com/v1/proxy?quest='+url,
 'https://api.allorigins.win/raw?url='+encodeURIComponent(url)];
 (function next(i){if(i>=tries.length)return cb(null);var r=new Lampa.Reguest();r.timeout(15000);
-r.silent(tries[i],function(d){var html=typeof d==='string'?d:'';var items=parseZona(html);if(items.length>10||(page>1&&items.length>0))cb(items);else next(i+1);},function(){next(i+1);},true);})(0);}
+r.silent(tries[i],function(d){var html=typeof d==='string'?d:'';var items=parseZona(html);if(items.length>10||(page>1&&items.length>0))cb(items);else next(i+1);},function(){next(i+1);},false,{dataType:'text'});})(0);}
 function loadLive(page,cb,attempt){var ck='zona_live2_'+page;try{var c=JSON.parse(localStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<10800000)return cb(c.v);}catch(e){}
 fetchPage(page,function(items){if(items){try{localStorage.setItem(ck,JSON.stringify({v:items,t:Date.now()}));}catch(e){}cb(items);}
 else if(!attempt){setTimeout(function(){loadLive(page,cb,1);},3000);}
