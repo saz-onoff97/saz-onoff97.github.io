@@ -70,7 +70,6 @@ function fullBadge(e){
  el.style.cssText='display:inline-flex;align-items:center;background:rgba(255,255,255,.15);color:#fff;border-radius:.5em;padding:.25em .6em;font-weight:800;margin-left:.5em';
  line.append(el);}catch(err){}
 }
-try{var op=Lampa.Player.play;Lampa.Player.play=function(d){try{var t=(current&&(current.title||current.name))||'';var str='';try{str=JSON.stringify(d||{});}catch(e){str=String((d&&(d.title||d.filename||d.url))||'');}var mm=str.match(/S(\d{1,2})E(\d{1,3})/i)||str.match(/(\d{1,2})x(\d{1,3})/);if(t&&mm){var dd=load();dd[t]={s:+mm[1],e:+mm[2],t:Date.now()};save(dd);recCache={};}}catch(e){}return op.apply(this,arguments);};}catch(e){}
 function parserScan(){
  try{var m=document.body.innerText.match(/Torrent\s*[•·]\s*Сезон\s*(\d+)\s*[•·]\s*Серия\s*(\d+)/);
  if(!m)return;
