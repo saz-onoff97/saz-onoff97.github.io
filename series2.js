@@ -12,7 +12,7 @@ function timelineRec(data){
  if(!data||!data.original_name||!window.Lampa||!Lampa.Timeline||!Lampa.Timeline.watchedEpisode)return null;
  var cacheKey=(data.id||data.original_name)+'|'+data.original_name;
  var cached=recCache[cacheKey];
- if(cached&&Date.now()-cached.t<60000)return cached.rec;
+ if(cached&&Date.now()-cached.t<10000)return cached.rec;
  var best=null;
  var maxSeason=data.number_of_seasons||12;
  try{
@@ -36,10 +36,7 @@ function timelineRec(data){
  return best;
 }
 function recFor(title,data){
- var fromTimeline=timelineRec(data);
- if(fromTimeline)return fromTimeline;
- var d=load();
- return d[title]||null;
+ var d=load();var saved=d[title]||null;var fromTimeline=timelineRec(data);if(saved&&(!fromTimeline||(saved.t||0)>(fromTimeline.updated||0)))return saved;return fromTimeline||saved;
 }
 function isTv(card,data){
  if(data&&(data.original_name||data.number_of_seasons||data.first_air_date||data.type==='tv'))return true;
