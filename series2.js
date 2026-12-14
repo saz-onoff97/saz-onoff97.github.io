@@ -77,7 +77,7 @@ function parserScan(){
  try{var m=document.body.innerText.match(/Torrent\s*[•·]\s*Сезон\s*(\d+)\s*[•·]\s*Серия\s*(\d+)/);
  if(!m)return;
  var act=null;try{act=Lampa.Activity.active();}catch(e){}
- var cur=(act&&(act.card||act.movie||act.object))||current;
+ var cur=(act&&(act.card||act.movie||act.object))||current;if(!cur||!(cur.title||cur.name)){var tm=document.body.innerText.match(/Серия\s*\d+\s*\n([^\n(]+)/);if(tm)cur={title:tm[1].trim()};}
  if(cur){var title=cur.title||cur.name||'';if(title){var d=load();var prev=d[title];if(!prev||prev.s!==+m[1]||prev.e!==+m[2]){d[title]={s:+m[1],e:+m[2],t:Date.now()};save(d);recCache={};}}}}catch(e){}
 }
 function scan(){parserScan();document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom>-200&&r.top<window.innerHeight+200)badge(c);});}
