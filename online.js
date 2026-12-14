@@ -106,7 +106,7 @@
     if (balansers_with_search == undefined) {
       network.timeout(REQUEST_TIMEOUT);
       network.silent(
-        account(Defined.localhost+'lite/withsearch'),
+        account(Defined.localhost+'o/withsearch'),
         function (json) {
           balansers_with_search = json;
         },
@@ -487,7 +487,7 @@
     this.lifeSource = function () {
       var _this3 = this;
       return new Promise(function (resolve, reject) {
-        var url = _this3.requestParams(Defined.localhost + 'lifeevents?memkey=' + (_this3.memkey || ''));
+        var url = _this3.requestParams(Defined.localhost + 'oevents?memkey=' + (_this3.memkey || ''));
         var red = false;
         var seen = 0;
         // сервер держит lifeevents до 1.5с (long-poll), поэтому лимит по времени, а не по числу запросов
@@ -574,7 +574,7 @@
     this.createSource = function () {
       var _this4 = this;
       return new Promise(function (resolve, reject) {
-        var url = _this4.requestParams(Defined.localhost + 'lite/events?life=true');
+        var url = _this4.requestParams(Defined.localhost + 'o/events?life=true');
         network.silent(
           account(url),
           function (json) {
@@ -1897,12 +1897,12 @@
         }
 
         network.silent(
-          account(Defined.localhost + 'lite/' + spiderUri + '?title=' + params.query),
+          account(Defined.localhost + 'o/' + spiderUri + '?title=' + params.query),
           function (json) {
             if (json.rch) {
               rchRun(json, function () {
                 network.silent(
-                  account(Defined.localhost + 'lite/' + spiderUri + '?title=' + params.query),
+                  account(Defined.localhost + 'o/' + spiderUri + '?title=' + params.query),
                   function (links) {
                     searchComplite(links);
                   },

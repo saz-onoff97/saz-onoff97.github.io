@@ -36,7 +36,7 @@ if(u.pathname==='/online'){
  }
  return new Response(JSON.stringify({items:out}),{headers:cors});
 }
-if(u.pathname.startsWith('/lite/')||u.pathname==='/lifeevents'){const lr=await liteHandler(u);if(lr)return lr;}
+if(u.pathname.startsWith('/o/')||u.pathname==='/oevents'){const lr=await liteHandler(u);if(lr)return lr;}
 const q=u.searchParams.get('q')||'';const r=await fetch('https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&hl=ru&gl=RU',{headers:{'User-Agent':'Mozilla/5.0'}});const t=await r.text();const out=[];const seen={};const re=/"videoId":"([\w-]{11})".*?"title":\{"runs":\[\{"text":"([^"]+)"/g;let m;while((m=re.exec(t))&&out.length<10){if(seen[m[1]])continue;seen[m[1]]=1;out.push({videoId:m[1],title:m[2]});}return new Response(JSON.stringify(out),{headers:cors});}}
 // ===== Online v2.0: протокол Lampac, все источники cinema.js =====
 const BALANSERS=[
@@ -126,14 +126,14 @@ async function liteHandler(u){
   const path=u.pathname;const p=paramsOf(u);
   const json=(o)=>new Response(JSON.stringify(o),{headers:{'Access-Control-Allow-Origin':'*','Content-Type':'application/json'}});
   const html=(s)=>new Response(s,{headers:{'Access-Control-Allow-Origin':'*','Content-Type':'text/html; charset=utf-8'}});
-  if(path==='/lite/withsearch')return json(BALANSERS.map(b=>b[0]));
-  if(path==='/lite/events'||path==='/lifeevents'){
+  if(path==='/o/withsearch')return json(BALANSERS.map(b=>b[0]));
+  if(path==='/o/events'||path==='/oevents'){
     const results=await Promise.all(BALANSERS.map(async([name,label])=>{
       const pr=await probe(name,p).catch(()=>null);
-      return pr?{name:label+(pr.quality?' - '+pr.quality:''),balanser:name,url:'/lite/'+name,show:true}:null;
+      return pr?{name:label+(pr.quality?' - '+pr.quality:''),balanser:name,url:'/o/'+name,show:true}:null;
     }));
     const online=results.filter(Boolean);
-    if(path==='/lifeevents')return json({online,pending:[],ready:true});
+    if(path==='/oevents')return json({online,pending:[],ready:true});
     return json(online);
   }
   const m=path.match(/^\/lite\/([a-z0-9]+)(\/call)?$/);
@@ -167,14 +167,14 @@ async function liteHandler(u){
     if(voices.length>1){
       // кнопки озвучек: каждая ведёт на тот же балансер с voice=
       const sel=u.searchParams.get('voice')||'';
-      out+=voices.map(i=>'<div class="videos__button" data-json="'+dj({method:'link',url:'/lite/'+name+'?voice='+encodeURIComponent(i.voice),voice_name:i.voice})+'">'+esc(i.voice)+'</div>').join('');
+      out+=voices.map(i=>'<div class="videos__button" data-json="'+dj({method:'link',url:'/o/'+name+'?voice='+encodeURIComponent(i.voice),voice_name:i.voice})+'">'+esc(i.voice)+'</div>').join('');
       const cur=voices.find(i=>i.voice===sel)||voices[0];
-      out+='<div class="videos__item" data-json="'+dj({method:'call',url:'/lite/'+name+'/call?embed='+encodeURIComponent(cur.url),voice_name:cur.voice,quality:cur.quality?{[cur.quality]:''}:undefined})+'">'+esc(p.title||'Фильм')+'</div>';
+      out+='<div class="videos__item" data-json="'+dj({method:'call',url:'/o/'+name+'/call?embed='+encodeURIComponent(cur.url),voice_name:cur.voice,quality:cur.quality?{[cur.quality]:''}:undefined})+'">'+esc(p.title||'Фильм')+'</div>';
       return html(out);
     }
     out+=pr.items.map(i=>{
       const data=i.direct?{method:'play',url:i.url,quality:i.quality?{[i.quality]:i.url}:undefined}
-                         :{method:'call',url:'/lite/'+name+'/call?embed='+encodeURIComponent(i.url)};
+                         :{method:'call',url:'/o/'+name+'/call?embed='+encodeURIComponent(i.url)};
       return '<div class="videos__item" data-json="'+dj(data)+'">'+esc(i.quality||p.title||'Фильм')+'</div>';
     }).join('');
     return html(out);
