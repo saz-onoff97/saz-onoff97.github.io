@@ -1,4 +1,4 @@
-//v7-alloha-default-pb
+//v8-cinema-server
 (function(){if(window.pb_online_plugin)return;window.pb_online_plugin=true;
 window.pb_online_open=function(movie){if(!movie)return;
  var id=Lampa.Utils.hash(movie.number_of_seasons?movie.original_name:movie.original_title);
@@ -23,7 +23,7 @@ Lampa.Player.play=function(item){var u=item&&(item.url||item.file||'');
 
   var Defined = {
     api: 'lampac',
-    localhost: 'https://ab2024.ru/',
+    localhost: 'http://88.218.62.180:9118/',
     apn: ''
   };
 
@@ -123,7 +123,7 @@ Lampa.Player.play=function(item){var u=item&&(item.url||item.file||'');
     if (balansers_with_search == undefined) {
       network.timeout(REQUEST_TIMEOUT);
       network.silent(
-        account('https://ab2024.ru/lite/withsearch'),
+        account('http://88.218.62.180:9118/lite/withsearch'),
         function (json) {
           balansers_with_search = json;
         },
