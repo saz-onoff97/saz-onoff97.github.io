@@ -1,4 +1,4 @@
-//v3-live-text-request
+//v4-black-fix
 (function(){'use strict';if(window.zona_plugin)return;window.zona_plugin=true;
 function parseZona(html){var out=[],re=/results-item-title"[^>]*>(.*?)<\/div>[\s\S]*?<span>([\d.]+)<\/span>[\s\S]*?results-item-year">(\d+)/g,m;
 while((m=re.exec(html))!==null){var t=m[1].replace(/<[^>]+>/g,'').trim();out.push([t,parseFloat(m[2]),parseInt(m[3],10),'',0]);}return out;}
@@ -35,5 +35,6 @@ function start(){Lampa.Component.add('zona2026',comp);
 var li=$('<li class="menu__item selector"><div class="menu__ico">Z</div><div class="menu__text">Зона</div></li>');
 li.on('hover:enter',function(){Lampa.Activity.push({title:'Популярные фильмы '+new Date().getFullYear(),component:'zona2026',page:1});});
 $('.menu .menu__list').eq(0).append(li);
+setInterval(function(){try{var a=Lampa.Activity.active();if(a&&a.component==='zona2026'){var cards=$('.card:visible').filter(function(){return this.offsetParent!==null;});if(!cards.length&&!window.__zona_fixing){window.__zona_fixing=true;Lampa.Activity.replace({title:'Популярные фильмы '+new Date().getFullYear(),component:'zona2026',page:1});setTimeout(function(){window.__zona_fixing=false;},8000);}}}catch(e){}},3000);
 setTimeout(function(){Lampa.Activity.replace({title:'Популярные фильмы '+new Date().getFullYear(),component:'zona2026',page:1});},800);}
 if(window.appready)start();else Lampa.Listener.follow('app',function(e){if(e.type==='ready')start();});})();
