@@ -11,7 +11,14 @@ if(u.pathname==='/online'){
   const api='https://api.apbugall.org?token=8da1c9beda9545174264dc9f63a77d&'+(kp?'kp='+encodeURIComponent(kp):'tmdb='+encodeURIComponent(tmdb));
   const r=await fetch(api,{headers:{'User-Agent':'Mozilla/5.0'}});const d=await r.json();
   const ti=(d.data&&d.data.translation_iframe)||{};
-  for(const k in ti){out.push({source:'Alloha',voice:ti[k].name,quality:ti[k].quality||'',url:ti[k].iframe,type:'iframe'});}
+  for(const k in ti){
+   let url=ti[k].iframe,type='iframe';
+   try{const rr=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0','Referer':'https://pb.wtf/'},signal:AbortSignal.timeout(6000)});
+    if(rr.ok){const tt=await rr.text();const mm=tt.match(/https?:[^"'\s]+\.(?:m3u8|mp4)(?:\?[^"'\s]*)?/);
+     if(mm){url=mm[0].replace(/\\\//g,'/');type='stream';}}
+   }catch(e){}
+   out.push({source:'Alloha',voice:ti[k].name,quality:ti[k].quality||'',url:url,type:type});
+  }
   if(!out.length&&d.data&&d.data.iframe)out.push({source:'Alloha',voice:'',quality:d.data.quality||'',url:d.data.iframe,type:'iframe'});
  }catch(e){}
  const kpid=kp||'';
