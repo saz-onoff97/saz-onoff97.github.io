@@ -15,7 +15,7 @@ function badge(card){
  var data=card.card_data||(window.__sdata&&window.__sdata[title])||null;
  var rec=recFor(title,data);
  var v=card.querySelector('.card__view')||card;var old=v.querySelector('.series-progress');
- if(!rec){if(old)old.remove();return;}
+ if(!rec)rec={s:0,e:0};
  var txt=rec.s+' сезон '+rec.e+' серия';
  if(old&&old.textContent===txt)return;if(old)old.remove();
  var el=document.createElement('div');el.className='series-progress';el.textContent=txt;
