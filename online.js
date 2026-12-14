@@ -1,4 +1,4 @@
-//v14-select
+//v15-overlay
 (function(){if(window.own_online_plugin)return;window.own_online_plugin=true;
 var SERVER='https://yt-proxy.downface1.workers.dev/online';
 function iframeComp(object){var comp=new Lampa.InteractionMain(object);
@@ -20,7 +20,7 @@ window.pb_online_open=function(movie){
     onSelect:function(a){
      var it=a.it;
      if(it.type==='stream')Lampa.Player.play({url:it.url,title:(movie.title||movie.name)+' • '+a.title});
-     else Lampa.Activity.push({url:it.url,title:a.title,component:'own_online_player',page:1});
+     else{var ov=$('<div id="own-ov" style="position:fixed;inset:0;z-index:9999;background:#000"><iframe src="'+it.url+'" style="width:100%;height:100%;border:0" allowfullscreen allow="autoplay; fullscreen"></iframe></div>');$('body').append(ov);Lampa.Controller.add('own_ov',{toggle:function(){},back:function(){ov.remove();Lampa.Controller.toggle('full_start');}});Lampa.Controller.toggle('own_ov');}
     },
     onBack:function(){Lampa.Controller.toggle('full_start');}
    });
