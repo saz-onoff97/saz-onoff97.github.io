@@ -1,10 +1,6 @@
-//v15-overlay
+//v16-no-controller
 (function(){if(window.own_online_plugin)return;window.own_online_plugin=true;
 var SERVER='https://yt-proxy.downface1.workers.dev/online';
-function iframeComp(object){var comp=new Lampa.InteractionMain(object);
- comp.create=function(){var h=$('<div style="position:absolute;inset:0;background:#000"><iframe src="'+object.url+'" style="width:100%;height:100%;border:0" allowfullscreen allow="autoplay; fullscreen"></iframe></div>');this.activity.loader(false);return h;};
- comp.start=function(){Lampa.Controller.add('content',{toggle:function(){},back:function(){Lampa.Activity.backward();}});Lampa.Controller.toggle('content');};
- comp.pause=function(){};comp.stop=function(){};comp.render=function(){return this.create();};comp.destroy=function(){};return comp;}
 window.pb_online_open=function(movie){
  if(!movie)return;
  Lampa.Noty.show('Ищу онлайн-ссылки…');
@@ -27,6 +23,6 @@ window.pb_online_open=function(movie){
   },
   function(){Lampa.Noty.show('Сервер онлайн не отвечает');});
 };
-function start(){try{Lampa.Component.add('own_online_player',iframeComp);}catch(e){}}
+function start(){}
 if(window.appready)start();else Lampa.Listener.follow('app',function(e){if(e.type==='ready')start();});
 })();
