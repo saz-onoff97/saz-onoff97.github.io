@@ -1,4 +1,4 @@
-//v16-no-controller
+//v17-no-dead-rows
 (function(){if(window.own_online_plugin)return;window.own_online_plugin=true;
 var SERVER='https://yt-proxy.downface1.workers.dev/online';
 window.pb_online_open=function(movie){
@@ -8,7 +8,7 @@ window.pb_online_open=function(movie){
  var req=new Lampa.Reguest();req.timeout(20000);
  req.silent(SERVER+'?kp='+encodeURIComponent(kp)+'&tmdb='+encodeURIComponent(movie.id||''),
   function(d){
-   var items=(d&&d.items)||[];
+   var items=((d&&d.items)||[]).filter(function(it){return it&&(it.type==='stream'||it.source==='Alloha');});
    if(!items.length){Lampa.Noty.show('Онлайн-ссылок не найдено');return;}
    Lampa.Select.show({
     title:'Онлайн',
