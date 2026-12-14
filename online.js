@@ -1,4 +1,4 @@
-//v8-cinema-server
+//v9-no-pb-append
 (function(){if(window.pb_online_plugin)return;window.pb_online_plugin=true;
 window.pb_online_open=function(movie){if(!movie)return;
  var id=Lampa.Utils.hash(movie.number_of_seasons?movie.original_name:movie.original_title);
@@ -9,10 +9,6 @@ function pbComponent(object){var comp=new Lampa.InteractionMain(object);
  comp.start=function(){Lampa.Controller.add('content',{toggle:function(){},back:function(){Lampa.Activity.backward();}});Lampa.Controller.toggle('content');};
  comp.pause=function(){};comp.stop=function(){};comp.render=function(){return this.create();};comp.destroy=function(){};return comp;}
 try{Lampa.Component.add('pb_player',pbComponent);}catch(e){}
-var origPlay=Lampa.Player.play.bind(Lampa.Player);
-Lampa.Player.play=function(item){var u=item&&(item.url||item.file||'');
- if(u&&u.indexOf('newplayjj.com')>-1){Lampa.Activity.push({url:u,title:'PB.WTF',component:'pb_player',page:1});return;}
- return origPlay(item);};
 })();
 (function () {
   'use strict';
