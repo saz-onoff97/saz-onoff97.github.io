@@ -36,7 +36,7 @@ function timelineRec(data){try{var fv=JSON.parse(localStorage.getItem('file_view
  return best;
 }
 function recFor(title,data){
- var d=load();var saved=d[title]||null;var fromTimeline=timelineRec(data);if(saved)return saved;return fromTimeline;
+ var d=load();var saved=d[title]||null;var fromTimeline=timelineRec(data);return fromTimeline||saved;
 }
 function isTv(card,data){
  if(data&&(data.original_name||data.number_of_seasons||data.first_air_date||data.type==='tv'))return true;
