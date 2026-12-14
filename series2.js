@@ -53,7 +53,7 @@ function badge(card){
  if(!isTv(card,data)){if(old)old.remove();return;}
  var rec=recFor(title,data);
  if(!rec){if(old)old.remove();return;}
- var txt=rec.s+' сезон '+rec.e+' серия';
+ var tot='';if(data&&data.seasons){var sn=data.seasons.filter(function(x){return x.season_number===rec.s;})[0];if(sn&&sn.episode_count)tot=' из '+sn.episode_count;}var txt=rec.s+' сезон '+rec.e+tot+' серия';
  if(old&&old.textContent===txt)return;if(old)old.remove();
  var el=document.createElement('div');el.className='series-progress';el.textContent=txt;
  el.style.cssText='position:absolute;top:.45em;left:.45em;z-index:7;background:rgba(0,0,0,.8);color:#fff;font-weight:700;font-size:.85em;padding:.2em .55em;border-radius:.35em';
@@ -63,7 +63,7 @@ function fullBadge(e){
  try{var m=e.data.movie,title=m.title||m.name||'';var rec=recFor(title,m);if(!rec)return;
  var render=e.object.activity.render();var line=render.find('.full-start-new__rate-line,.full-start__rate-line').first();
  if(!line.length)return;
- var txt=rec.s+' сезон '+rec.e+' серия';
+ var tot='';if(m.seasons){var sn=m.seasons.filter(function(x){return x.season_number===rec.s;})[0];if(sn&&sn.episode_count)tot=' из '+sn.episode_count;}var txt=rec.s+' сезон '+rec.e+tot+' серия';
  var existing=line.find('.series-progress-full');
  if(existing.length){existing.text(txt);return;}
  var el=document.createElement('div');el.className='series-progress-full';el.textContent=txt;
