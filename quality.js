@@ -4,13 +4,13 @@ window.zona_ru=function(t){RU[t]=1;};
 function jac(title,yr,cb){var done=0;function fin(a,b){if(!done){done=1;cb(a,b);}}setTimeout(function(){fin(0,0);},9000);fetch('https://yt-proxy.downface1.workers.dev/jacred?q='+encodeURIComponent(title)).then(function(r){return r.json();}).then(function(list){var best=0,dub=0;(list||[]).forEach(function(r){if(yr&&String(r.relased)!==String(yr))return;if((r.quality||0)>best)best=r.quality;if(/дубляж|дублирован|дубляжная|дублир|ДБ|Dub|Rus Dub|Russian Dub|дубль/i.test(r.title||'')||/дубляж|дубляжная|ДБ|Dub/i.test((r.voices||[]).join(' ')))dub=1;});fin(best,dub);}).catch(function(){fin(0,0);});}
 function badge(card){var t=card.querySelector('.card__title');if(!t)return;if(card.dataset.q===t.textContent.trim()+String((card.querySelector('.card__age')||{}).textContent||'').trim().slice(0,4))return;card.querySelectorAll('.zona-q,.zona-dub').forEach(function(e){e.remove();});var title=t.textContent.trim();var yr=(card.querySelector('.card__age')||{}).textContent||'';yr=String(yr).trim().slice(0,4);var qq=yr&&yr!=='2026'?null:QMAP[title];card.dataset.q=title+yr;
 var qd=(card.card_data)||(window.__qdata&&window.__qdata[title])||{};if((qd.release_date||qd.first_air_date)&&(qd.release_date||qd.first_air_date)>new Date().toISOString().slice(0,10))qq=['Скоро!',0];
-if(!qq){var ck='quality22_'+title+'_'+yr;try{var cc=JSON.parse(localStorage.getItem(ck)||'null');if(cc&&Date.now()-cc.t<86400000)qq=cc.v;}catch(e){}}
+if(!qq){var ck='quality23_'+title+'_'+yr;try{var cc=JSON.parse(localStorage.getItem(ck)||'null');if(cc&&Date.now()-cc.t<86400000)qq=cc.v;}catch(e){}}
 if(!qq){var v0=card.querySelector('.card__view')||card;var ph=document.createElement('div');ph.className='zona-q';ph.textContent='…';
 ph.style.cssText='position:absolute;left:.45em;bottom:.45em;z-index:5;background:#f5c518;color:#000;font-weight:700;font-size:.85em;padding:.15em .45em;border-radius:.35em';v0.appendChild(ph);
 var mid=(card.card_data&&card.card_data.id)||(window.__qids&&window.__qids[title])||'';if(!mid){delete card.dataset.q;return;}Lampa.Network.silent('https://api.apbugall.org?token=8da1c9beda9545174264dc9f63a77d&tmdb='+encodeURIComponent(mid),function(data){var d=(data&&data.data)||{};var best=d.uhd?2160:/ts/i.test(d.quality||'')?0:1080;var dub=/дубляж|дублирован/i.test(d.translation||'')?1:0;var ts=/ts/i.test(d.quality||'');
 
 
-jac(title,yr,function(jb,jd){if(jb>best)best=jb;if(jd)dub=1;var q=best<720&&ts?'Скоро!':best>=2160?'4K':best>=1440?'2K':best>=1080?'HD':best>=480?'SD':'Скоро!';
+QMAP[title]=[best>=2160?'4K':best>=1080?'HD':'Скоро!',dub];ph.remove();delete card.dataset.q;badge(card);jac(title,yr,function(jb,jd){if(jb>best)best=jb;if(jd)dub=1;var q=best<720&&ts?'Скоро!':best>=2160?'4K':best>=1440?'2K':best>=1080?'HD':best>=480?'SD':'Скоро!';
 QMAP[title]=[q,dub];try{localStorage.setItem(ck,JSON.stringify({v:[q,dub],t:Date.now()}));}catch(e){}
 ph.remove();delete card.dataset.q;badge(card);});},function(){ph.remove();delete card.dataset.q;});return;}
 var v=card.querySelector('.card__view')||card;if(v.querySelector('.zona-q'))return;
