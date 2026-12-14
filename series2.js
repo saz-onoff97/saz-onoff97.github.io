@@ -31,7 +31,7 @@ function fullBadge(e){
  el.style.cssText='display:inline-flex;align-items:center;background:rgba(255,255,255,.15);color:#fff;border-radius:.5em;padding:.25em .6em;font-weight:800;margin-left:.5em';
  line.append(el);}catch(err){}
 }
-function parserScan(){
+function parserScan(){try{if(window.Lampa&&Lampa.Noty&&!window.__sdbg){window.__sdbg=1;setTimeout(function(){Lampa.Noty.show('Серии: '+(current?current.title||current.name:'нет сериала')+' | '+(document.body.innerText.match(/Torrent\s*[•·]\s*Сезон\s*\d+\s*[•·]\s*Серия\s*\d+/)||['нет строки'])[0]);},3000);}}catch(e){}
  try{var m=document.body.innerText.match(/Torrent\s*[•·]\s*Сезон\s*(\d+)\s*[•·]\s*Серия\s*(\d+)/);
  if(m&&current){var title=current.title||current.name||'';if(title){var d=load();d[title]={s:+m[1],e:+m[2],t:Date.now()};save(d);}}}catch(e){}
 }
