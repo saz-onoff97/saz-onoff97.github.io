@@ -38,7 +38,7 @@
             onSelect: function (a) {
                 var useYoutube = false;
                 try { useYoutube = true; } catch (e) {}
-                window.location.href='intent://www.youtube.com/watch?v='+a.id+'#Intent;scheme=https;package=org.smarttube.stable;end';
+                if(/android/i.test(navigator.userAgent||''))window.location.href='intent://www.youtube.com/watch?v='+a.id+'#Intent;scheme=https;package=org.smarttube.stable;end';else window.location.href='https://www.youtube.com/watch?v='+a.id;
             },
             onBack: function () { Lampa.Controller.toggle('full_start'); }
         });
